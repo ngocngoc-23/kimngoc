@@ -1,0 +1,374 @@
+/* ============================================================
+   login.css — Trang Đăng Nhập Nygo
+   Tối ưu từ Figma export: xoá dư thừa, chuẩn hoá Flexbox,
+   giữ nguyên pixel-perfect so với bản gốc.
+   Font: Fraunces (tiêu đề) + Poppins (nội dung)
+   — nhất quán với style system dự án Nygo —
+============================================================ */
+ 
+/* ============================================================
+   BIẾN MÀU & FONT (dùng chung, không conflict với style.css)
+============================================================ */
+:root {
+  --login-primary:      #0088ff;
+  --login-text-muted:   #8e8e93;
+  --login-white:        #ffffff;
+  --login-black:        #000000;
+  --login-shadow-blue:  #60a3ea;
+  --login-font-title:   "Fraunces", serif;
+  --login-font-body:    "Poppins", sans-serif;
+  --login-font-system:  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                        Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+ 
+/* ============================================================
+   RESET CỤC BỘ — chỉ áp dụng cho trang login
+============================================================ */
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+  box-sizing: border-box;
+}
+ 
+/* ============================================================
+   BODY — căn giữa toàn màn hình
+============================================================ */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f8;
+}
+ 
+/* ============================================================
+   LOGIN PAGE — khung toàn trang, nền ảnh từ Figma
+   Kích thước 1440×883 giữ nguyên theo thiết kế gốc
+============================================================ */
+.login-page {
+  position: relative;
+  width: 1440px;
+  height: 883px;
+  margin: 0 auto;
+  background:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/tDQQZ7cWdb.png)
+    no-repeat center / cover;
+  border: 1px solid var(--login-black);
+  border-radius: 30px;
+  overflow: hidden;
+}
+ 
+/* ============================================================
+   LOGO — góc trái, canh đúng vị trí Figma (top:154 left:78)
+============================================================ */
+.login-logo {
+  width: 241px;
+  height: 96px;
+  margin: 154px 0 0 78px;
+  background:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/16MZKnKF49.png)
+    no-repeat center / cover;
+}
+ 
+/* ============================================================
+   TIÊU ĐỀ — font Fraunces đặc trưng của brand
+============================================================ */
+.login-title {
+  /* Giữ block để margin hoạt động đúng */
+  display: block;
+  margin: 1px 0 0 78px;
+ 
+  color: var(--login-black);
+  font-family: var(--login-font-title), var(--login-font-system);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 75px;
+  white-space: nowrap;
+}
+ 
+.login-subtitle {
+  display: block;
+  margin: 1px 0 0 146px;
+ 
+  color: var(--login-text-muted);
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 30px;
+  white-space: nowrap;
+}
+ 
+/* ============================================================
+   INPUT WRAPPER — dùng chung cho Email & Mật khẩu
+   Thay thế frame-1/frame-2/frame-3/frame-4 bằng 1 cấu trúc
+   thống nhất, ít class hơn, dễ bảo trì hơn.
+============================================================ */
+.input-wrapper {
+  position: relative;      /* chứa input absolute bên trong */
+  width: 420px;
+  height: 60px;
+  background: var(--login-white);
+  border-radius: 30px;
+  box-shadow: 0 10px 25px 0 var(--login-shadow-blue);
+  overflow: hidden;
+}
+ 
+/* Email: margin gốc top:38 left:142 */
+#wrapper-email {
+  margin: 38px 0 0 142px;
+}
+ 
+/* Mật khẩu: margin gốc top:24 left:140 */
+#wrapper-password {
+  margin: 24px 0 0 140px;
+}
+ 
+/* Icon email — dùng background-image trực tiếp trên input */
+#input-email {
+  background-image:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/37b5W3nB17.png);
+  background-repeat: no-repeat;
+  background-size: 26px 26px;
+  background-position: 16px center;
+}
+ 
+/* Icon khoá — dùng background-image trực tiếp trên input */
+#input-password {
+  background-image:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/q5KQ34v90O.png);
+  background-repeat: no-repeat;
+  background-size: 26px 26px;
+  background-position: 16px center;
+}
+ 
+/* Trường nhập liệu thực — phủ toàn bộ wrapper */
+.input-field {
+  position: absolute;
+  inset: 0;                 /* top:0 right:0 bottom:0 left:0 */
+  padding: 0 50px 0 52px;  /* trái: nhường chỗ icon 26px; phải: nhường nút toggle */
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 16px;
+  color: #333;
+  z-index: 2;
+  cursor: text;
+}
+ 
+.input-field::placeholder {
+  color: var(--login-text-muted);
+}
+ 
+/* Nút hiện/ẩn mật khẩu — chỉ có ở wrapper-password */
+.btn-toggle-password {
+  position: absolute;
+  /* 84.52% × 420 ≈ 355px → left; 25% × 60 = 15px → top */
+  top: 15px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  background:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/4OWRXsoRrV.png)
+    no-repeat center / contain;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+}
+ 
+/* ============================================================
+   HÀNG LƯU ĐĂNG NHẬP & QUÊN MẬT KHẨU
+   Dùng Flexbox thay vì chuỗi position:absolute chồng chéo
+============================================================ */
+.login-options {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 363px;
+  height: 24px;
+  margin: 22px 0 0 184px;
+}
+ 
+/* Checkbox tuỳ chỉnh (thay thế frame-6) */
+.custom-checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--login-primary);
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+ 
+/* Trạng thái đã chọn: nền xanh + dấu tick */
+.custom-checkbox.checked {
+  background: var(--login-primary);
+}
+ 
+.custom-checkbox.checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: 2px solid var(--login-white);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+  display: block;
+}
+ 
+/* Nhãn "Lưu đăng nhập" */
+.label-remember {
+  color: var(--login-text-muted);
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+ 
+/* Link "Quên mật khẩu?" — đẩy sang phải bằng margin-left: auto */
+.link-forgot {
+  margin-left: auto;
+  color: var(--login-text-muted);
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+ 
+.link-forgot:hover {
+  color: var(--login-primary);
+  text-decoration: underline;
+}
+ 
+/* ============================================================
+   NÚT ĐĂNG NHẬP
+============================================================ */
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 50px;
+  margin: 24px 0 0 229px;
+  background: linear-gradient(90deg, #0088ff, #2563ff);
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 6px 20px 0 rgba(0, 136, 255, 0.45);
+  color: var(--login-white);
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+ 
+.btn-login:hover  { background: linear-gradient(90deg, #006ecc, #1d4fd8); box-shadow: 0 8px 24px 0 rgba(0, 136, 255, 0.55); }
+.btn-login:active { transform: scale(0.97); }
+ 
+/* ============================================================
+   HÀNG ĐĂNG KÝ
+   Flexbox đơn giản, không cần position:absolute
+============================================================ */
+.register-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 305px;
+  height: 24px;
+  margin: 22px 0 0 206px;
+}
+ 
+/* Text "Bạn chưa có tài khoản?" */
+.register-text {
+  color: var(--login-text-muted);
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+ 
+/* Link "Đăng ký ngay" */
+.register-link, a.register-link {
+  color: var(--login-primary);
+  font-family: var(--login-font-body), var(--login-font-system);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+ 
+.register-link:hover {
+  text-decoration: underline;
+}
+ 
+/* Đảm bảo thẻ <a> không có gạch chân mặc định */
+a.register-link {
+  text-decoration: none;
+}
+ 
+/* Trạng thái lỗi — viền đỏ trên input */
+.input-field.is-error {
+  outline: 2px solid #e53e3e;
+  outline-offset: -2px;
+  background: rgba(229, 62, 62, 0.04);
+}
+/* ============================================================
+   RESPONSIVE — login.css
+============================================================ */
+@media (max-width: 768px) {
+  .login-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 24px 60px;
+    background-size: cover;
+    background-position: center top;
+  }
+  .login-logo {
+    left: 24px;
+    top: 24px;
+    width: 120px;
+    height: 50px;
+  }
+  .login-title {
+    margin-top: 120px;
+    font-size: 26px;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .login-subtitle {
+    left: 24px;
+    width: calc(100% - 48px);
+    font-size: 14px;
+  }
+  .input-wrapper {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .login-options {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .btn-login {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .register-row {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+}

@@ -1,0 +1,250 @@
+/* =========================
+   HEADER
+========================= */
+
+.header{
+  position:relative;
+
+  width:1300px;
+  height:85px;
+
+  margin:18px 0 0 71px;
+
+  background:#fff;
+
+  border-radius:28px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  overflow:hidden;
+
+  z-index:2;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.rectangle{
+  position:absolute;
+
+  top:0;
+  left:28px;
+
+  width:220px;
+  height:85px;
+
+  background:
+  url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/c5pVnJC26i.png)
+  center/cover no-repeat;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.rectangle:hover{
+  opacity:.95;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.frame-2{
+  display:flex;
+  align-items:center;
+  gap:65px;
+
+  position:absolute;
+
+  top:32px;
+  left:50%;
+
+  width:590px;
+  height:25px;
+
+  transform:translateX(-55.25%);
+}
+
+.home-link,
+.job-link,
+.company-link,
+.about-link{
+  position:relative;
+
+  color:#153173;
+
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:18px;
+  font-weight:600;
+
+  text-decoration:none;
+
+  cursor:pointer;
+
+  transition:
+  color .3s ease,
+  transform .3s ease;
+}
+
+.home-link::after,
+.job-link::after,
+.company-link::after,
+.about-link::after{
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  bottom:-7px;
+
+  width:0;
+  height:3px;
+
+  border-radius:10px;
+
+  background:linear-gradient(
+    90deg,
+    #3b82f6,
+    #7c3aed,
+    #9333ea
+  );
+
+  transition:.3s;
+}
+
+.home-link:hover,
+.job-link:hover,
+.company-link:hover,
+.about-link:hover,
+.home-link.active,
+.job-link.active,
+.company-link.active,
+.about-link.active{
+  color:#6d28d9;
+  transform:translateY(-3px);
+}
+
+.home-link:hover::after,
+.job-link:hover::after,
+.company-link:hover::after,
+.about-link:hover::after,
+.home-link.active::after,
+.job-link.active::after,
+.company-link.active::after,
+.about-link.active::after{
+  width:100%;
+}
+
+/* =========================
+   RIGHT ACTIONS
+========================= */
+
+.frame{
+  display:flex;
+  align-items:center;
+  gap:16px;
+
+  position:absolute;
+
+  top:20px;
+  right:18px;
+
+  height:50px;
+}
+
+/* ICON */
+
+.notification,
+.profile{
+  width:40px;
+  height:40px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.notification{
+  background:
+  url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/SdT9nzKnXS.png)
+  center/contain no-repeat;
+}
+
+.profile{
+  background:
+  url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/AawpSOgOAL.png)
+  center/contain no-repeat;
+}
+
+.notification:hover,
+.profile:hover{
+  transform:
+  scale(1.05);
+
+  filter:
+  drop-shadow(
+    0 0 12px rgba(116,58,255,.35)
+  );
+}
+
+/* =========================
+   EMPLOYER BUTTON
+========================= */
+
+.rectangle-1{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width:185px;
+  height:42px;
+
+  padding:0 24px;
+
+  border-radius:999px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #7c3aed,
+    #a855f7
+  );
+
+  box-shadow:
+  none;
+
+  cursor:pointer;
+
+  transition:
+  transform none,
+  box-shadow .25s ease,
+  opacity .25s ease;
+}
+
+.rectangle-1:hover{
+  transform:none;
+
+  box-shadow:
+  none;
+}
+
+.rectangle-1:active{
+  transform:scale(.98);
+}
+
+.employer-link{
+  color:#fff;
+
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:15px;
+  font-weight:600;
+
+  letter-spacing:.2px;
+
+  white-space:nowrap;
+
+  pointer-events:none;
+}

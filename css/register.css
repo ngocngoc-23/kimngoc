@@ -1,0 +1,339 @@
+/* ============================================================
+   register.css — Trang Đăng Ký Nygo
+   Tái dùng nền & logo từ login, layout 2 cột theo Figma.
+   Font: Fraunces (tagline) + Poppins (form)
+============================================================ */
+ 
+/* ============================================================
+   BIẾN — nhất quán với login.css
+============================================================ */
+:root {
+  --reg-primary:     #0088ff;
+  --reg-primary-dark:#0066cc;
+  --reg-text-muted:  #8e8e93;
+  --reg-text-dark:   #1a1a2e;
+  --reg-white:       #ffffff;
+  --reg-border:      #d1d5db;
+  --reg-error:       #e53e3e;
+  --reg-font-title:  "Fraunces", serif;
+  --reg-font-body:   "Poppins", sans-serif;
+  --reg-font-ui:     "Be Vietnam Pro", sans-serif;
+}
+ 
+/* ============================================================
+   RESET CỤC BỘ
+============================================================ */
+.reg-page *, .reg-page *::before, .reg-page *::after {
+  box-sizing: border-box;
+}
+ 
+/* ============================================================
+   BODY
+============================================================ */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f8;
+}
+ 
+/* ============================================================
+   REG PAGE — khung 2 cột, tái dùng nền từ login
+============================================================ */
+.reg-page {
+  display: flex;
+  width: 1440px;
+  height: 883px;
+  margin: 0 auto;
+  background:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/tDQQZ7cWdb.png)
+    no-repeat center / cover;
+  border: 1px solid #e0e0e0;
+  border-radius: 30px;
+  overflow: hidden;
+}
+ 
+/* ============================================================
+   CỘT TRÁI — logo + tagline
+============================================================ */
+.reg-left {
+  /* Chiếm ~45% chiều rộng */
+  flex: 0 0 648px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0 0 78px;
+}
+ 
+/* Logo — tái dùng ảnh từ login */
+.reg-logo {
+  width: 241px;
+  height: 96px;
+  background:
+    url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/16MZKnKF49.png)
+    no-repeat center / cover;
+  margin-bottom: 40px;
+}
+ 
+/* Tagline lớn — font Fraunces đặc trưng brand */
+.reg-tagline {
+  font-family: var(--reg-font-title), serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--reg-text-dark);
+  margin: 0;
+}
+ 
+/* ============================================================
+   CỘT PHẢI — thẻ form nổi
+============================================================ */
+.reg-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 60px 40px 0;
+}
+ 
+/* Thẻ form trắng bo góc */
+.reg-card {
+  width: 540px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 48px 52px 44px;
+  box-shadow: 0 20px 60px rgba(0, 100, 200, 0.12);
+}
+ 
+/* ============================================================
+   TIÊU ĐỀ FORM
+============================================================ */
+.reg-title {
+  font-family: var(--reg-font-title), serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--reg-text-dark);
+  text-align: center;
+  margin: 0 0 6px;
+}
+ 
+.reg-subtitle {
+  font-family: var(--reg-font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--reg-text-muted);
+  text-align: center;
+  margin: 0 0 28px;
+}
+ 
+/* ============================================================
+   INPUT — dùng chung cho cả 4 trường
+============================================================ */
+.reg-input-wrapper {
+  position: relative;
+  width: 100%;
+  height: 56px;
+  margin-bottom: 16px;
+}
+ 
+.reg-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 48px 0 20px;  /* phải: nhường chỗ nút toggle */
+  background: var(--reg-white);
+  border: 1.5px solid var(--reg-border);
+  border-radius: 14px;
+  font-family: var(--reg-font-body), sans-serif;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+ 
+.reg-input::placeholder {
+  color: var(--reg-text-muted);
+}
+ 
+.reg-input:focus {
+  border-color: var(--reg-primary);
+  box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.12);
+}
+ 
+/* Trạng thái lỗi — viền đỏ */
+.reg-input.is-error {
+  border-color: var(--reg-error);
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+ 
+/* Nút hiện/ẩn mật khẩu */
+.reg-toggle-pw {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-23/4OWRXsoRrV.png)
+    no-repeat center / contain;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+.reg-toggle-pw:hover { opacity: 0.85; }
+ 
+/* ============================================================
+   CHECKBOX ĐIỀU KHOẢN
+============================================================ */
+.reg-terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 20px;
+}
+ 
+.reg-checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 1.5px solid var(--reg-border);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+ 
+.reg-checkbox.checked {
+  background: var(--reg-primary);
+  border-color: var(--reg-primary);
+}
+ 
+.reg-checkbox.checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: 2px solid var(--reg-white);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+  display: block;
+}
+ 
+.reg-terms-label {
+  font-family: var(--reg-font-body), sans-serif;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+}
+ 
+.reg-terms-link {
+  color: var(--reg-primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+.reg-terms-link:hover { text-decoration: underline; }
+ 
+/* ============================================================
+   THÔNG BÁO LỖI
+============================================================ */
+.reg-error {
+  font-family: var(--reg-font-body), sans-serif;
+  font-size: 13px;
+  color: var(--reg-error);
+  margin: -8px 0 14px 4px;
+}
+ 
+/* ============================================================
+   NÚT ĐĂNG KÝ
+============================================================ */
+.btn-register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(90deg, #0088ff, #2563ff);
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 6px 20px rgba(0, 136, 255, 0.4);
+  color: var(--reg-white);
+  font-family: var(--reg-font-ui), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+  margin-bottom: 20px;
+}
+ 
+.btn-register:hover {
+  background: linear-gradient(90deg, #006ecc, #1d4fd8);
+  box-shadow: 0 8px 24px rgba(0, 136, 255, 0.5);
+}
+ 
+.btn-register:active { transform: scale(0.98); }
+ 
+/* ============================================================
+   LINK ĐĂNG NHẬP
+============================================================ */
+.reg-login-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+ 
+.reg-login-text {
+  font-family: var(--reg-font-body), sans-serif;
+  font-size: 14px;
+  color: var(--reg-text-muted);
+}
+ 
+.reg-login-link {
+  font-family: var(--reg-font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--reg-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+ 
+.reg-login-link:hover { text-decoration: underline; }
+ 
+/* ============================================================
+   RESPONSIVE — register.css
+============================================================ */
+@media (max-width: 900px) {
+  .reg-page {
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+  }
+  .reg-left {
+    width: 100%;
+    height: 200px;
+    padding: 30px 24px 20px;
+    border-radius: 0 0 24px 24px;
+  }
+  .reg-right {
+    width: 100%;
+    padding: 20px 16px 40px;
+    justify-content: flex-start;
+  }
+  .reg-card {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+}

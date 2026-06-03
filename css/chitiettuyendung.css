@@ -1,0 +1,382 @@
+/* =============================================
+   chitiettuyendung.css
+   Nygo – Chi tiết tuyển dụng
+   ============================================= */
+
+:root {
+    --primary: #4f6ef7;
+    --primary-dark: #3a56e0;
+    --primary-light: #eef1fe;
+    --accent: #ff6b6b;
+    --success: #22c55e;
+    --text: #1a1f36;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f4f6fb;
+    --font: 'Be Vietnam Pro', sans-serif;
+}
+
+html, body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    height: fit-content;
+    margin: 0;
+    padding: 0;
+}
+
+#header-container .header {
+  margin: 18px auto;
+  width: calc(100% - 48px);
+  max-width: 1300px;
+}
+
+/* Override Bootstrap primary */
+.text-primary { color: var(--primary) !important; }
+.btn-primary  { background-color: var(--primary) !important; border-color: var(--primary) !important; }
+
+/* ---- JOB DETAIL CARD ---- */
+.job-detail-card {
+    border-color: var(--border) !important;
+    box-shadow: 0 2px 12px rgba(79, 110, 247, .07);
+}
+
+.job-title {
+    font-size: 1.65rem;
+    color: var(--text);
+}
+
+.job-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.job-info-item i {
+    font-size: 1rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.job-info-item small {
+    display: block;
+    font-size: .72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 2px;
+}
+
+.job-info-item p {
+    margin: 0;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--text);
+}
+
+/* ---- BUTTONS ---- */
+.btn-apply {
+    background-color: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 99px;
+    padding: 11px 28px;
+    font-family: var(--font);
+    font-size: .9rem;
+    box-shadow: 0 4px 16px rgba(79, 110, 247, .3);
+    transition: background .2s, transform .15s, box-shadow .2s;
+}
+
+.btn-apply:hover {
+    background-color: var(--primary-dark);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(79, 110, 247, .4);
+}
+
+.btn-save {
+    background: #fff;
+    color: var(--text-muted);
+    font-weight: 600;
+    border: 2px solid var(--border);
+    border-radius: 99px;
+    padding: 9px 24px;
+    font-family: var(--font);
+    font-size: .9rem;
+    transition: all .2s;
+}
+
+.btn-save:hover,
+.btn-save.saved {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fff5f5;
+}
+
+.btn-save.saved i {
+    font-weight: 900; /* solid heart */
+}
+
+/* ---- CONTENT BOXES ---- */
+.content-box {
+    border-color: var(--border) !important;
+    box-shadow: 0 1px 6px rgba(79, 110, 247, .05);
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    padding-left: 14px;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 16px;
+}
+
+.content-box ul {
+    padding-left: 1.3rem;
+    margin-bottom: 0;
+}
+
+.content-box ul li {
+    color: var(--text-muted);
+    margin-bottom: .45rem;
+    font-size: .93rem;
+}
+
+.content-box p {
+    color: var(--text-muted);
+    font-size: .93rem;
+    margin-bottom: .6rem;
+}
+
+/* ---- COMPANY CARD ---- */
+.company-card {
+    border-color: var(--border) !important;
+}
+
+.company-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    padding: 8px;
+    background: #fff;
+}
+
+.company-meta p {
+    font-size: .85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.company-meta a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: .85rem;
+}
+
+.company-meta a:hover { text-decoration: underline; }
+
+/* ---- BENEFIT CARD ---- */
+.benefit-card {
+    border-color: var(--border) !important;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.benefit-item:last-child { margin-bottom: 0; }
+
+.benefit-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .95rem;
+    flex-shrink: 0;
+}
+
+.benefit-icon--green  { background: #dcfce7; color: #16a34a; }
+.benefit-icon--yellow { background: #fef9c3; color: #ca8a04; }
+.benefit-icon--orange { background: #ffedd5; color: #ea580c; }
+
+.benefit-item strong {
+    font-size: .88rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.benefit-item p {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ---- LOCATION CARD ---- */
+.location-card {
+    border-color: var(--border) !important;
+}
+
+.map-embed iframe {
+    border-radius: 10px;
+    display: block;
+}
+
+.location-card p {
+    font-size: .85rem;
+    color: var(--text-muted);
+}
+
+/* =============================================
+   MODAL ỨNG TUYỂN
+   ============================================= */
+
+.modal-content {
+    border-radius: 20px !important;
+    font-family: var(--font);
+}
+
+.modal-header {
+    padding: 20px 24px;
+}
+
+.modal-company-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    padding: 5px;
+    background: #fff;
+}
+
+.modal-body .form-label {
+    font-size: .88rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+    border-radius: 10px;
+    border-color: var(--border);
+    font-family: var(--font);
+    font-size: .9rem;
+    padding: 10px 14px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 110, 247, .12);
+}
+
+.modal-body .form-control.is-invalid {
+    border-color: var(--accent);
+}
+
+/* File Drop Zone */
+.file-drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.file-drop-zone:hover,
+.file-drop-zone.drag-over {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.file-drop-zone.is-invalid {
+    border-color: var(--accent);
+    background: #fff5f5;
+}
+
+.drop-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.drop-text {
+    font-size: .9rem;
+    color: var(--text-muted);
+}
+
+.browse-link {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: .9rem;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.browse-link:hover { color: var(--primary-dark); }
+
+.drop-hint {
+    font-size: .75rem;
+    color: var(--text-muted);
+}
+
+.file-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.file-preview i { font-size: 1.1rem; }
+.file-preview span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.remove-file-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0 2px;
+    line-height: 1;
+    transition: transform .15s;
+}
+
+.remove-file-btn:hover { transform: scale(1.25); }
+
+/* Success state */
+.success-icon i {
+    font-size: 3.5rem;
+    animation: popIn .45s cubic-bezier(.175, .885, .32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}

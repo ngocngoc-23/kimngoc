@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Bộ mã ký tự UTF-8 hỗ trợ tiếng Việt -->
+    <meta charset="UTF-8">
+
+    <!-- Cố định giao diện theo thiết kế Figma 1440px -->
+    <meta name="viewport" content="width=1440" />
+
+    <!-- Tiêu đề hiển thị trên tab trình duyệt -->
+    <title>Nygo - Danh sách các công ty nổi bật</title>
+
+    <!-- Thư viện Font Awesome dùng để hiển thị icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- ===================================================== -->
+    <!-- GOOGLE FONTS -->
+    <!-- Nạp các font chữ được sử dụng trong giao diện -->
+    <!-- ===================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Be+Vietnam:wght@400;700&family=Beau+Rivage&family=Inter:wght@400;700&display=swap" />
+
+    <!-- Bootstrap hỗ trợ Grid System và các component -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+    <!-- CSS Header -->
+    <link rel="stylesheet" href="css/header.css" />
+
+    <!-- CSS riêng của trang công ty -->
+    <link rel="stylesheet" href="css/congty.css" />
+
+    <!-- CSS Footer -->
+    <link rel="stylesheet" href="css/footer.css" />
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- ===================================================== -->
+    <!-- HEADER -->
+    <!-- Được load động bằng JavaScript từ file header.html -->
+    <!-- ===================================================== -->
+    <div id="header-container"></div>
+
+    <!-- ===================================================== -->
+    <!-- NỘI DUNG CHÍNH -->
+    <!-- ===================================================== -->
+    <main class="container py-5">
+
+        <!-- Tiêu đề trang -->
+        <h2 class="section-title text-center fw-bold mb-5">
+            Danh sách các công ty nổi bật
+        </h2>
+
+        <!-- ===================================================== -->
+        <!-- THANH TÌM KIẾM -->
+        <!-- Cho phép tìm công ty theo tên bằng jQuery -->
+        <!-- ===================================================== -->
+        <div class="d-flex justify-content-center mb-4 gap-2 flex-wrap">
+
+            <!-- Ô nhập từ khóa -->
+            <input
+                id="company-search"
+                type="text"
+                class="form-control"
+                placeholder="🔍 Tìm kiếm công ty..."
+            />
+
+            <!-- Nút tìm kiếm -->
+            <button id="company-search-btn" class="btn">
+                Tìm kiếm
+            </button>
+
+            <!-- Hiển thị lại toàn bộ công ty -->
+            <button id="company-clear-btn"
+                    class="btn btn-outline-secondary">
+                Xem tất cả
+            </button>
+
+        </div>
+
+        <!-- Hiển thị số lượng công ty sau khi lọc -->
+        <p id="company-count"
+           class="text-center mb-3">
+        </p>
+
+        <!-- ===================================================== -->
+        <!-- DANH SÁCH CÔNG TY -->
+        <!-- Bootstrap Grid: 1 cột mobile - 2 cột tablet - 3 cột desktop -->
+        <!-- ===================================================== -->
+        <div class="row g-4" id="company-grid">
+
+            <!-- ===================================================== -->
+            <!-- CARD CÔNG TY 1 -->
+            <!-- ===================================================== -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="company-card w-100 h-100">
+
+                    <!-- Banner công ty -->
+                    <div class="card-banner"
+                         style="background-image:url('img/banner_v.png');">
+                    </div>
+
+                    <!-- Logo công ty -->
+                    <div class="company-logo">
+                        <img src="img/vv.png" alt="">
+                    </div>
+
+                    <!-- Nội dung -->
+                    <div class="card-body-content">
+
+                        <!-- Tên công ty -->
+                        <h3 class="company-name">
+                            CÔNG TY CỔ PHẦN NGƯỜI BẠN VÀNG
+                        </h3>
+
+                        <!-- Mô tả công ty -->
+                        <p class="company-desc">
+                            ...
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- CARD CÔNG TY 2 - VIETTEL -->
+            <!-- ===================================================== -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="company-card w-100 h-100">
+
+                    <div class="card-banner"
+                         style="background-image:url('img/vvv.png');">
+                    </div>
+
+                    <div class="company-logo">
+                        <img src="img/vitel.png" alt="">
+                    </div>
+
+                    <div class="card-body-content">
+
+                        <h3 class="company-name">
+                            TẬP ĐOÀN CÔNG NGHIỆP - VIỄN THÔNG QUÂN ĐỘI
+                        </h3>
+
+                        <p class="company-desc">
+                            ...
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- CARD CÔNG TY 3 - DIGI TEXX -->
+            <!-- ===================================================== -->
+
+            <!-- Các card phía dưới giữ nguyên cấu trúc:
+                 Banner
+                 Logo
+                 Tên công ty
+                 Mô tả công ty -->
+
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- PHÂN TRANG -->
+        <!-- Hiện tại là giao diện tĩnh -->
+        <!-- Nếu kết nối API thì JS sẽ xử lý chuyển trang -->
+        <!-- ===================================================== -->
+        <div class="pagination-container-row">
+
+            <!-- Nhóm nút chuyển trang -->
+            <div class="pagination-left-btns">
+
+                <!-- Trang trước -->
+                <button class="btn-pag-arrow">
+                    &laquo;
+                </button>
+
+                <!-- Các số trang -->
+                <button class="btn-pag-num active">
+                    1
+                </button>
+
+                <button class="btn-pag-num">
+                    2
+                </button>
+
+                <button class="btn-pag-num">
+                    3
+                </button>
+
+                <button class="btn-pag-num">
+                    4
+                </button>
+
+                <!-- Trang tiếp -->
+                <button class="btn-pag-arrow">
+                    &raquo;
+                </button>
+
+            </div>
+
+            <!-- Số lượng công ty hiển thị mỗi trang -->
+            <select class="select-per-page">
+                <option>10/trang</option>
+                <option>20/trang</option>
+                <option>50/trang</option>
+            </select>
+
+        </div>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- Load động bằng JavaScript -->
+    <!-- ===================================================== -->
+    <div id="footer-container"></div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- IMPORT JAVASCRIPT -->
+<!-- ===================================================== -->
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Kiểm tra trạng thái đăng nhập -->
+<script src="js/auth.js"></script>
+
+<!-- Load Header -->
+<script src="js/header.js"></script>
+
+<!-- Xử lý tìm kiếm công ty và phân trang -->
+<script src="js/congty.js"></script>
+
+<!-- ===================================================== -->
+<!-- ACTIVE MENU ĐANG TRUY CẬP -->
+<!-- Khi ở trang nào sẽ tô sáng menu tương ứng -->
+<!-- ===================================================== -->
+<script>
+
+    var _navInterval = setInterval(function () {
+
+        // Chờ header load xong
+        if (document.querySelector(".home-link")) {
+
+            // Lấy tên file hiện tại
+            var page =
+                window.location.pathname.split("/").pop()
+                || "index.html";
+
+            // Mapping file -> menu
+            var map = {
+                "index.html": ".home-link",
+                "": ".home-link",
+                "vieclam.html": ".job-link",
+                "congty.html": ".company-link",
+                "vechungtoi.html": ".about-link"
+            };
+
+            // Thêm class active
+            var el = document.querySelector(map[page]);
+
+            if (el) {
+                el.classList.add("active");
+            }
+
+            // Dừng kiểm tra
+            clearInterval(_navInterval);
+        }
+
+    }, 50);
+
+</script>
+
+</body>
+</html>

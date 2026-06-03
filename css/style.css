@@ -1,0 +1,511 @@
+/* ============================================================
+   Nygo - Bảng mã định dạng giao diện website (Sẵn sàng Production)
+   Được tối ưu hóa toàn diện từ code Figma sang Flexbox & Grid
+============================================================ */
+
+/* ------------------------------------------------------------
+   1. CẤU HÌNH THIẾT LẬP BAN ĐẦU & BIẾN MÔI TRƯỜNG (RESET & ROOT)
+------------------------------------------------------------ */
+:root {
+    --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+        "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+        "Source Han Sans CN", sans-serif;
+    /* Các màu sắc chủ đạo của trang web, nếu muốn đổi màu chính thì sửa ở đây */
+    --primary-gradient: linear-gradient(90deg, #2563ff, #7c3aed);
+    --blue-text: #1176f3;
+    --muted-black: rgba(0, 0, 0, 0.5);
+}
+
+html, body {
+    background-color: #ffffff;
+    min-height: 1600px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container,
+.main-container * {
+    box-sizing: border-box;
+}
+
+input, select, textarea, button {
+    outline: 0;
+    border: none;
+    background: transparent;
+}
+
+/* ------------------------------------------------------------
+   2. KHUNG CHỨA TOÀN TRANG & HÌNH NỀN CHÍNH
+------------------------------------------------------------ */
+.main-container {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: auto;
+    margin: 0 auto;
+    background: #f7f9ff;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.02);
+}
+
+
+.background-image {
+    position: absolute;
+    width: 1440px;
+    height: 750px;
+    top: 0;
+    left: 0;
+    background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/mYZjXHM4ue.png) no-repeat center;
+    background-size: cover;
+    z-index: 1;
+}
+
+#header-container {
+    position: relative;
+    z-index: 10;
+}
+
+/* ------------------------------------------------------------
+   3. KHU VỰC CÁC NÚT TƯƠNG TÁC CHÍNH (HERO ACTIONS)
+   (Gồm nút Tìm việc và Nút Nộp CV mở Modal Bootstrap 5)
+------------------------------------------------------------ */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    width: 466px;
+    height: 55px;
+    margin: 435px 0 0 70px;
+    z-index: 20;
+}
+
+/* Kiểu dáng cấu trúc cơ bản cho các nút bấm */
+.btn-primary-gradient,
+.btn-outline-blue {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 10px;
+    width: 225px;
+    height: 55px;
+    padding: 12px 27px;
+    border-radius: 16px;
+    box-shadow: none;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+/* Hiệu ứng di chuột nổi bật lên nhẹ */
+.btn-primary-gradient:hover,
+.btn-outline-blue:hover {
+    transform: scale(1.05);
+}
+
+/* Biến thể màu gradient cho nút chính */
+.btn-primary-gradient {
+    background: var(--primary-gradient);
+}
+
+/* Biến thể viền xanh cho nút phụ */
+.btn-outline-blue {
+    border: 1px solid #60a3ea;
+    background: transparent;
+}
+
+/* Định dạng phông chữ bên trong các nút */
+.btn-primary-gradient .btn-text,
+.btn-primary-gradient .btn-arrow {
+    color: #ffffff;
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.btn-primary-gradient .btn-arrow {
+    font-weight: 400;
+}
+
+.btn-outline-blue .btn-text {
+    color: #0088ff;
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+    font-size: 20px; /* Tăng kích thước chữ to và rõ ràng hơn */
+    font-weight: 600;
+    line-height: 1; /* Khóa cứng chiều cao dòng bằng 1 để chữ không chiếm diện tích của icon */
+    white-space: nowrap; /* Ép chữ luôn nằm trên một hàng tắp */
+    display: inline-block;
+}
+
+/* Biểu tượng tập tin CV đính kèm */
+.icon-cv {
+    display: inline-block; 
+    width: 25px; 
+    height: 30px; 
+    background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/2MeSVW4Aas.png) no-repeat center;
+    background-size: 100% 100%; 
+    flex-shrink: 0; /
+}
+/* ------------------------------------------------------------
+   5. KHU VỰC DẢI TÍNH NĂNG VÀ LỢI ÍCH (4 CỘT)
+------------------------------------------------------------ */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    width: 1300px;
+    height: 120px;
+    margin: 200px 0 0 70px;
+    padding: 0 24px;
+    background: rgba(245, 248, 255, 0.1);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.1);
+    z-index: 45;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    position: relative;
+    padding-right: 24px;
+
+    min-width: 0;
+}
+
+.feature-card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    
+    /* 2. Đưa đường gạch về sát mép phải của card (right: 0) thay vì đẩy ra ngoài bằng số âm */
+    right: 4px; 
+
+    transform: translateY(-50%);
+
+    width: 1px;
+    height: 56px;
+
+    background: rgba(0, 0, 0, 0.16);
+
+    border-radius: 999px;
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Icon */
+.icon-quality {
+    background:
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/YcyKi9f6K7.png")
+            no-repeat center center / 34px 34px,
+
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/BnB95rTFeP.png")
+            no-repeat center center / cover;
+}
+.icon-speed {
+    background:
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/bvoHRNSNtV.png")
+            no-repeat center center / 34px 34px,
+
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/ezN11er6LT.png")
+            no-repeat center center / cover;
+}
+
+.icon-security {
+    background:
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/gqBOs80sKL.png")
+            no-repeat center center / 34px 34px,
+
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/H4ENtSNtsH.png")
+            no-repeat center center / cover;
+}
+
+.icon-support {
+    background:
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/6rJJvEkbAM.png")
+            no-repeat center center / 34px 34px,
+
+        url("https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/hwOQb12mAQ.png")
+            no-repeat center center / cover;
+}
+
+/* Phần chữ */
+.feature-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 6px;
+
+    flex: 1;
+    min-width: 0;
+}
+.feature-title {
+    margin: 0;
+
+    color: #000;
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 24px;
+
+    /* FIX */
+    white-space: normal;
+
+    overflow: visible;
+    text-overflow: unset;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    max-height: 48px;
+}
+
+.feature-desc {
+    margin: 0;
+
+    color: var(--muted-black);
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+
+    /* FIX CHUẨN */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
+    /* giữ đúng 2 dòng */
+    max-height: 44px;
+
+    word-break: break-word;
+}
+
+/* ------------------------------------------------------------
+   6. KHU VỰC DẢI SỐ LIỆU THỐNG KÊ (5 CỘT SỐ ẤN TƯỢNG)
+------------------------------------------------------------ */
+.stats-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    width: 1300px;
+    height: 100px;
+    margin: 50px 0 0 70px;
+    padding: 0 40px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.1);
+    z-index: 66;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Icon thống kê đã lồng icon vào khung tròn */
+
+.icon-stat-job {
+    background:
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/nVxGDByAFN.png)
+        no-repeat center center / 35px 35px,
+
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/ZvsaZAzHet.png)
+        no-repeat center center / cover;
+}
+
+.icon-stat-company {
+    background:
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/XCUCpqt60F.png)
+        no-repeat center center / 35px 35px,
+
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/FmMWRRqOK1.png)
+        no-repeat center center / cover;
+}
+
+.icon-stat-candidate {
+    background:
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/z52VmB0Njf.png)
+        no-repeat center center / 35px 35px,
+
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/LbNuUoqWsa.png)
+        no-repeat center center / cover;
+}
+
+.icon-stat-satisfaction {
+    background:
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/yvvRH4xBkr.png)
+        no-repeat center center / 40px 40px,
+
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/VP5wXKJjRW.png)
+        no-repeat center center / cover;
+}
+
+.icon-stat-rating {
+    background:
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/iR8HCqzy0X.png)
+        no-repeat center center / 35px 35px,
+
+        url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/38DGgrwfiu.png)
+        no-repeat center center / cover;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    color: var(--blue-text);
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 38px;
+}
+
+.stat-label {
+    color: var(--muted-black);
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------
+   7. KHU VỰC BANNER KÊU GỌI ĐĂNG KÝ (CTA BANNER)
+------------------------------------------------------------ */
+.cta-section {
+    position: relative;
+    width: 1300px;
+    height: 225px;
+    margin: 70px 0 0 70px;
+    background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-05-20/z4DdeirrJA.png) no-repeat center;
+    background-size: cover;
+    border-radius: 18px;
+    z-index: 94;
+}
+
+.btn-cta-white {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: absolute;
+    width: 180px;
+    height: 60px;
+    top: 99px;
+    left: 1100px;
+    background: #ffffff;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 95;
+}
+
+.btn-cta-white .cta-text {
+    color: var(--blue-text);
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.btn-cta-white .cta-arrow {
+    color: var(--blue-text);
+    font-family: "Be Vietnam Pro", var(--default-font-family);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+/* ------------------------------------------------------------
+   8. ĐIỂM NEO HOOK TÍCH HỢP CHÂN TRANG (FOOTER)
+------------------------------------------------------------ */
+#footer-container {
+    position: relative;
+    z-index: 10;
+}
+/* ============================================================
+   PARTNER CAROUSEL SECTION (TRÌNH CHIẾU LOGO ĐỐI TÁC BẰNG BOOTSTRAP 5)
+   Kết hợp Javascript của BS5 để auto slide
+============================================================ */
+.partner-carousel-section {
+    position: relative;
+    width: 1300px;
+    margin: 30px 0 0 70px;
+    z-index: 60;
+}
+
+.partner-slide {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    gap: 20px;
+}
+
+.partner-slide img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(30%);
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+.partner-slide img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+#partnerCarousel .carousel-control-prev,
+#partnerCarousel .carousel-control-next {
+    width: 36px;
+    height: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(37, 99, 255, 0.15);
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+#partnerCarousel .carousel-control-prev { left: -46px; }
+#partnerCarousel .carousel-control-next { right: -46px; }
+
+#partnerCarousel .carousel-control-prev-icon,
+#partnerCarousel .carousel-control-next-icon {
+    width: 16px;
+    height: 16px;
+}
