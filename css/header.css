@@ -248,3 +248,99 @@
 
   pointer-events:none;
 }
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Tablet rộng (≤1400px) */
+@media (max-width: 1400px) {
+  .header {
+    width: calc(100% - 48px);
+    margin: 18px auto 0;
+  }
+}
+
+/* Tablet (≤1100px): thu gọn gap navbar */
+@media (max-width: 1100px) {
+  .frame-2 {
+    gap: 36px;
+    width: auto;
+  }
+
+  .rectangle-1 {
+    min-width: 160px;
+    padding: 0 16px;
+  }
+}
+
+/* Tablet nhỏ (≤900px): ẩn navbar, chỉ giữ logo + nút */
+@media (max-width: 900px) {
+  .header {
+    width: calc(100% - 32px);
+    height: 64px;
+    border-radius: 20px;
+  }
+
+  .frame-2 {
+    display: none;
+  }
+
+  .rectangle {
+    width: 160px;
+    height: 64px;
+    left: 16px;
+  }
+
+  .frame {
+    top: 12px;
+    right: 12px;
+    gap: 10px;
+    height: 40px;
+  }
+
+  .rectangle-1 {
+    min-width: 130px;
+    height: 38px;
+    padding: 0 14px;
+  }
+
+  .employer-link {
+    font-size: 13px;
+  }
+
+  .notification,
+  .profile {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Mobile (≤576px): ẩn icon notification, thu nhỏ thêm */
+@media (max-width: 576px) {
+  .header {
+    width: calc(100% - 24px);
+    height: 58px;
+    border-radius: 16px;
+    margin: 12px auto 0;
+  }
+
+  .rectangle {
+    width: 130px;
+    height: 58px;
+    left: 12px;
+  }
+
+  .notification {
+    display: none;
+  }
+
+  .rectangle-1 {
+    min-width: 110px;
+    height: 34px;
+  }
+
+  .employer-link {
+    font-size: 12px;
+  }
+}
+

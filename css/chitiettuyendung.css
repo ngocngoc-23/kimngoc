@@ -380,3 +380,140 @@ html, body {
     from { transform: scale(0); opacity: 0; }
     to   { transform: scale(1); opacity: 1; }
 }
+/* ============================================================
+   RESPONSIVE — chitiettuyendung.css
+============================================================ */
+ 
+/* Tablet rộng (≤1200px) */
+@media (max-width: 1200px) {
+  #header-container .header {
+    width: calc(100% - 32px);
+  }
+}
+ 
+/* Tablet (≤992px): layout 1 cột */
+@media (max-width: 992px) {
+  .job-title {
+    font-size: 1.35rem;
+  }
+ 
+  /* Các ô thông tin job → 2 cột */
+  .job-info-item {
+    padding: 10px 12px;
+  }
+ 
+  .btn-apply,
+  .btn-save {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+ 
+  .company-logo {
+    width: 60px;
+    height: 60px;
+  }
+}
+ 
+/* Tablet nhỏ (≤768px) */
+@media (max-width: 768px) {
+  .job-title {
+    font-size: 1.15rem;
+  }
+ 
+  .job-info-item small {
+    font-size: .68rem;
+  }
+ 
+  .job-info-item p {
+    font-size: .88rem;
+  }
+ 
+  .section-title {
+    font-size: .95rem;
+    padding-left: 10px;
+  }
+ 
+  .content-box ul li,
+  .content-box p {
+    font-size: .88rem;
+  }
+ 
+  .benefit-item strong { font-size: .85rem; }
+  .benefit-item p      { font-size: .75rem; }
+ 
+  .map-embed iframe {
+    width: 100%;
+    height: 220px;
+  }
+}
+ 
+/* Mobile (≤576px) */
+@media (max-width: 576px) {
+  .job-title {
+    font-size: 1.05rem;
+  }
+ 
+  .btn-apply {
+    padding: 10px 20px;
+    font-size: .85rem;
+  }
+ 
+  .btn-save {
+    padding: 8px 16px;
+    font-size: .85rem;
+  }
+ 
+  .modal-content {
+    border-radius: 16px !important;
+  }
+ 
+  .modal-body .form-control,
+  .modal-body .form-select {
+    font-size: .85rem;
+    padding: 9px 12px;
+  }
+ 
+  .otp-box {
+    width: 44px;
+    height: 52px;
+    font-size: 20px;
+  }
+ 
+  .file-drop-zone {
+    padding: 20px 14px;
+  }
+ 
+  .company-logo {
+    width: 52px;
+    height: 52px;
+  }
+ 
+  .company-meta p,
+  .company-meta a {
+    font-size: .8rem;
+  }
+}
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 992px) {
+    .action-box { width: 100%; }
+    .btn-follow  { width: 100%; justify-content: center; }
+    .gallery-card { height: 175px; }
+}
+
+@media (max-width: 768px) {
+    .company-title { font-size: 1rem; }
+    .detail-logo-box { width: 100px; height: 100px; }
+    .gallery-card { height: 150px; }
+    .company-detail-banner img { max-height: 160px; }
+}
+
+@media (max-width: 576px) {
+    .detail-logo-box { width: 88px; height: 88px; }
+    .info-text p { font-size: .82rem; }
+    .gallery-card { height: 130px; }
+}
+
+ 

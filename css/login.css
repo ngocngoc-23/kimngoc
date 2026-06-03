@@ -372,3 +372,49 @@ a.register-link {
     width: calc(100% - 48px);
   }
 }
+/* ============================================================
+   RESPONSIVE — login.css
+============================================================ */
+@media (max-width: 768px) {
+  .login-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 24px 60px;
+    background-size: cover;
+    background-position: center top;
+  }
+  .login-logo {
+    left: 24px;
+    top: 24px;
+    width: 120px;
+    height: 50px;
+  }
+  .login-title {
+    margin-top: 120px;
+    font-size: 26px;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .login-subtitle {
+    left: 24px;
+    width: calc(100% - 48px);
+    font-size: 14px;
+  }
+  .input-wrapper {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .login-options {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .btn-login {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .register-row {
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+}
+ 

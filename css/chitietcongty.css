@@ -253,3 +253,67 @@ body {
     .info-text p { font-size: .82rem; }
     .gallery-card { height: 130px; }
 }
+/* ============================================================
+   RESPONSIVE bổ sung — chitietcongty.css
+============================================================ */
+ 
+/* Tablet rộng (≤1200px) */
+@media (max-width: 1200px) {
+  .main-container {
+    width: 100%;
+  }
+}
+ 
+/* Tablet (≤992px) — đã có sẵn, bổ sung thêm */
+@media (max-width: 992px) {
+  .company-info-card .d-flex.align-items-start {
+    flex-direction: column;
+  }
+ 
+  .detail-logo-box {
+    margin-bottom: 16px;
+  }
+ 
+  .section-heading {
+    font-size: 1rem;
+  }
+ 
+  .about-content p {
+    font-size: .88rem;
+  }
+}
+ 
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+  .company-title {
+    font-size: .95rem;
+  }
+ 
+  .detail-logo-box {
+    width: 80px;
+    height: 80px;
+  }
+ 
+  .btn-follow {
+    font-size: .9rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+ 
+  .gallery-card {
+    height: 120px;
+    border-radius: 8px;
+  }
+ 
+  .company-detail-banner img {
+    max-height: 130px;
+  }
+ 
+  .follow-toast {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    font-size: .82rem;
+    border-radius: 8px;
+  }
+}

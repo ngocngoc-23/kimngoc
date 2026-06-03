@@ -169,3 +169,93 @@
     .stat-card__number { font-size: 1.6rem; }
     .mission-section { padding: 40px 0 60px; }
 }
+/* ============================================================
+   RESPONSIVE bổ sung — vechungtoi.css
+============================================================ */
+ 
+/* Tablet rộng (≤1200px) */
+@media (max-width: 1200px) {
+  .main-container {
+    width: 100%;
+    min-height: auto;
+  }
+}
+ 
+/* Tablet (≤992px) */
+@media (max-width: 992px) {
+  .about-hero__title {
+    font-size: 2rem;
+  }
+ 
+  .section-title {
+    font-size: 1.7rem;
+  }
+ 
+  .stat-card__number {
+    font-size: 2rem;
+  }
+}
+ 
+/* Mobile (≤576px) — bổ sung chi tiết */
+@media (max-width: 576px) {
+  .about-hero {
+    padding: 32px 0 20px;
+  }
+ 
+  .about-hero__title {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+ 
+  .about-hero__desc {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+ 
+  .stats-section {
+    padding: 24px 0 40px;
+  }
+ 
+  .stat-card {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+ 
+  .stat-card__number {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+ 
+  .stat-card__label {
+    font-size: .9rem;
+  }
+ 
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+ 
+  .section-desc {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+ 
+  .mission-section {
+    padding: 32px 0 48px;
+  }
+ 
+  .core-value-item {
+    gap: 14px;
+    padding: 14px 0;
+  }
+ 
+  .core-value-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+ 
+  .core-value-text {
+    font-size: 1rem;
+  }
+}
